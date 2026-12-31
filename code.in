@@ -1,0 +1,50 @@
+
+const int tempPin = A0;
+const int ledPin = 8;
+const int buzzerPin = 9;
+
+float temperature;
+float voltage;
+
+const float threshold = 40.0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+
+  Serial.println("Smart Temperature Monitoring System");
+}
+
+void loop() {
+
+  int sensorValue = analogRead(tempPin);
+
+  voltage = sensorValue * (5.0 / 1023.0);
+
+  temperature = (voltage - 0.5) * 100.0;
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" C");
+
+  if (temperature > threshold) {
+
+    digitalWrite(ledPin, HIGH);
+    tone(buzzerPin, 1000);
+
+    Serial.println("WARNING: HIGH TEMPERATURE!");
+
+  } 
+  else {
+
+    digitalWrite(ledPin, LOW);
+    noTone(buzzerPin);
+
+    Serial.println("Temperature Normal");
+
+  }
+
+  delay(1000);
+}
